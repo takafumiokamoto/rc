@@ -13,6 +13,7 @@ return {
             preset = "default",
             ["<C-l>"] = { "show" },
         },
+        term = { enabled = false },
         completion = { documentation = { auto_show = true } },
         sources = { default = { "lsp", "path", "snippets", "buffer" } },
         fuzzy = { implementation = "rust" },

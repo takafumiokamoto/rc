@@ -1,6 +1,6 @@
 alias ls='ls --color=auto'
 alias ll='ls -la'
-alias up='"${DOTFILES_DIR:-$HOME/dotfiles}/up.sh"'
+alias up='"$HOME/rc/up.sh"'
 
 # Neovide
 if [[ "$OSTYPE" == darwin* ]]; then

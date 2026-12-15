@@ -1,4 +1,5 @@
 {
   "tui": "default",
-  "viewMode": "focus"
+  "viewMode": "focus",
+  "remoteControlAtStartup": true
 }

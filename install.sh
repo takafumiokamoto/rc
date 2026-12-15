@@ -3,7 +3,7 @@ set -euo pipefail
 
 main() {
     local repo=https://github.com/takafumiokamoto/rc.git
-    local project_root="${DOTFILES_DIR:-$HOME/rc}"
+    local project_root="$HOME/rc"
     local mise_bin
 
     if [[ "$(uname -s)" == "Darwin" ]]; then
