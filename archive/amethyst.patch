@@ -1,0 +1,66 @@
+# Archived: 2026-12-05
+# Restore: git apply --3way archive/amethyst.patch
+
+diff --git a/configs/amethyst/amethyst.yml b/configs/amethyst/amethyst.yml
+new file mode 100644
+index 0000000000000000000000000000000000000000..10f7ee2cd597fc603de4654a7bcb1dc691d8fd33
+--- /dev/null
++++ b/configs/amethyst/amethyst.yml
+@@ -0,0 +1,34 @@
++floating-is-blacklist: false
++floating: [
++  "net.kovidgoyal.kitty",
++  "com.neovide.neovide"
++]
++
++layouts:
++  - tall-right
++
++new-windows-to-main: false
++
++focus-cw:
++  mod: mod1
++  key: n
++
++focus-ccw:
++  mod: mod1
++  key: p
++
++focus-screen-cw:
++  mod: mod1
++  key: j
++
++focus-screen-ccw:
++  mod: mod1
++  key: k
++
++shrink-main:
++  mod: mod1
++  key: l
++
++expand-main:
++  mod: mod1
++  key: h
+diff --git a/configs/mise/config.toml b/configs/mise/config.toml
+index aae187fe2128c8407d39b1c1753f2b1345d1681d..054d9b533e3b5a2cd3ee60dabd2ac19062ad303d 100644
+--- a/configs/mise/config.toml
++++ b/configs/mise/config.toml
+@@ -101,6 +101,7 @@ adr-tools = "latest"
+ 
+ # macos
+ "~/.config/karabiner" = { source = "../karabiner", mode = "symlink", variants = [{ os = "macos" }] }
++"~/.config/amethyst" = { source = "../amethyst", mode = "symlink", variants = [{ os = "macos" }] }
+ "~/.config/aerospace" = { source = "../aerospace", mode = "symlink", variants = [{ os = "macos" }] }
+ 
+ # unix
+diff --git a/os/macos/Brewfile b/os/macos/Brewfile
+index 9b503f386a52f47cb8e485416499ee20499c447b..202c85e27f1bc19b0f49794600d178fceb6fc611 100644
+--- a/os/macos/Brewfile
++++ b/os/macos/Brewfile
+@@ -12,5 +12,6 @@ cask "rex-app"
+ tap "FelixKratz/formulae"
+ brew "FelixKratz/formulae/borders", trusted: true
+ cask "nikitabobko/tap/aerospace", trusted: true
++cask "amethyst"
+ cask "zen"
+ cask "coteditor"

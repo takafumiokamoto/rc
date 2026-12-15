@@ -1,0 +1,121 @@
+[settings]
+experimental = true
+lockfile = true
+minimum_release_age_excludes = ["core:*", "codex", "claude", "http:zsh-autosuggestions"]
+
+[bootstrap.packages]
+"apt:zsh" = "latest"
+
+# C compiler
+"apt:build-essential" = "latest"
+
+[bootstrap.user]
+login_shell = "zsh"
+
+[tools]
+# Go
+go = "latest"
+"go:golang.org/x/tools/gopls" = { version = "latest", depends = "go" }
+"go:github.com/go-delve/delve/cmd/dlv" = { version = "latest", depends = "go" }
+golangci-lint = "latest"
+golangci-lint-langserver = "latest"
+
+# node
+node = "latest"
+"npm:@vtsls/language-server" = { version = "latest", depends = "node" }
+"npm:vscode-langservers-extracted" = { version = "latest", depends = "node" }
+pnpm = "latest"
+oxfmt = "latest"
+oxlint = "latest"
+
+# Python
+python = "latest"
+uv = "latest"
+"npm:pyright" = { version = "latest", depends = "node" }
+"pypi:debugpy" = { version = "latest", depends = "uv" }
+
+# Rust
+rust = "latest"
+rust-analyzer = "latest"
+
+# C (macOS uses Command Line Tools)
+"conda:clang-tools" = { version = "latest", os = ["linux"] }
+"conda:lldb" = { version = "latest", os = ["linux"] }
+
+# Lua
+lua-language-server = "latest"
+stylua = "latest"
+
+# shell
+"npm:bash-language-server" = { version = "latest", depends = "node" }
+shfmt = "latest"
+
+# YAML
+"npm:yaml-language-server" = { version = "latest", depends = "node" }
+
+# terraform
+terraform = "latest"
+terraform-ls = "latest"
+
+# Kubernetes
+kind = "latest"
+kubectl = "latest"
+
+# editor (macOS uses Homebrew)
+neovim = { version = "latest", os = ["linux"] }
+
+# tools
+pinact = "latest"
+tree-sitter = "latest"
+fd = "latest"
+fzf = "latest"
+ripgrep = "latest"
+starship = "latest"
+gh = "latest"
+aws-cli = { version = "latest", symlink_bins = "true" }
+task = "latest"
+
+# AI
+codex = "latest"
+claude = "latest"
+adr-tools = "latest"
+
+[tools."http:zsh-autosuggestions"]
+version = "latest"
+url = "https://raw.githubusercontent.com/zsh-users/zsh-autosuggestions/v{{ version }}/zsh-autosuggestions.zsh"
+version_list_url = "https://api.github.com/repos/zsh-users/zsh-autosuggestions/tags"
+version_order = "semver"
+bin = "zsh-autosuggestions.zsh"
+
+[dotfiles]
+"~/.config/mise" = { source = ".", mode = "symlink" }
+"~/.config/nvim" = { source = "../nvim", mode = "symlink" }
+"~/.config/starship" = { source = "../starship", mode = "symlink" }
+"~/.clang-format" = { source = "../clang-format/.clang-format", mode = "symlink" }
+"~/.editorconfig" = { source = "../editorconfig/.editorconfig", mode = "symlink" }
+"~/.config/git/ignore" = { source = "../git/ignore", mode = "symlink" }
+"~/.config/git/config" = { source = "../git/config", mode = "symlink" }
+"~/.gitconfig" = { content = "", create_if_missing = true }
+"~/ask/AGENTS.md" = { source = "../ask/AGENTS.md", mode = "symlink" }
+"~/.claude/settings.json/shared" = { source = "../claude/settings.json", merge = true }
+"~/.codex/config.toml/shared" = { source = "../codex/config.toml", merge = true }
+"~/.claude/skills/english-proofreading" = { source = "../agents/skills/english-proofreading", mode = "symlink" }
+"~/.agents/skills/english-proofreading" = { source = "../agents/skills/english-proofreading", mode = "symlink" }
+# Not scoped to macOS: mise ignores a merge entry that has `variants`.
+"~/.docker/config.json/shared" = { source = "../docker/config.json", merge = true }
+
+# macos
+"~/.config/karabiner" = { source = "../karabiner", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.config/aerospace" = { source = "../aerospace", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.config/kitty" = { source = "../kitty", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.config/rex" = { source = "../rex", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.config/neovide" = { source = "../neovide", mode = "symlink", variants = [{ os = "macos" }] }
+
+# zsh
+"~/.zshenv" = { source = "../zsh/.zshenv", mode = "symlink" }
+"~/.zshenv.local" = { content = "", create_if_missing = true }
+"~/.zshrc.local" = { content = "", create_if_missing = true }
+"~/.zprofile" = { source = "../zsh/.zprofile", mode = "symlink" }
+"~/.zshrc" = { source = "../zsh/.zshrc", mode = "symlink" }
+"~/.aliases.zsh" = { source = "../zsh/.aliases.zsh", mode = "symlink" }
+"~/.hushlogin" = { source = "../zsh/.hushlogin", mode = "symlink" }

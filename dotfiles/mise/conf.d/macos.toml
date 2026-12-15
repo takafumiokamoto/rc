@@ -1,0 +1,75 @@
+[bootstrap.files."/etc/pam.d/sudo_local"]
+os = ["macos"]
+content = """
+# sudo with Touch ID
+auth       sufficient     pam_tid.so
+"""
+mode = "0444"
+owner = "root"
+group = "wheel"
+
+[bootstrap.settings.macos.dock]
+autohide = true
+show_recents = false
+orientation = "right"
+tilesize = 40
+apps = []
+
+[bootstrap.settings.macos.finder]
+show_all_files = true
+show_pathbar = true
+preferred_view_style = "list"
+
+[bootstrap.settings.macos.keyboard]
+key_repeat = 3
+initial_key_repeat = 30
+press_and_hold = false
+fn_state = true
+
+[bootstrap.settings.macos.trackpad]
+tap_to_click = true
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+FXDefaultSearchScope = "SCcf"
+FXRemoveOldTrashItems = true
+
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+DSDontWriteNetworkStores = true
+DSDontWriteUSBStores = true
+
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
+disable-shadow = true
+
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+StandardHideDesktopIcons = true
+StandardHideWidgets = true
+
+[bootstrap.settings.macos.defaults."org.p0deje.Maccy"]
+# Hyper (⌘⌃⌥⇧) + V: kVK_ANSI_V=9, cmd(256)+shift(512)+option(2048)+control(4096)=6912
+KeyboardShortcuts_popup = '{"carbonKeyCode":9,"carbonModifiers":6912}'
+# ⌘⌥P: kVK_ANSI_P=35, cmd(256)+option(2048)=2304 (avoid AeroSpace alt-p conflict)
+KeyboardShortcuts_pin = '{"carbonKeyCode":35,"carbonModifiers":2304}'
+popupPosition = "center"
+searchMode = "fuzzy"
+showInStatusBar = false
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleInterfaceStyle = "Dark"
+"com.apple.sound.beep.volume" = 0.0
+"com.apple.sound.uiaudio.enabled" = 0
+AppleAccentColor = -1
+AppleShowAllExtensions = true
+NSWindowShouldDragOnGesture = true
+AppleKeyboardUIMode = 2
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.screensaver"
+key = "idleTime"
+host = "current"
+value = 0
+
+[bootstrap.settings.macos.login_items]
+apps = ["/Applications/Maccy.app"]
+
+[tasks.bootstrap]
+run = ["sudo pmset -c sleep 0 displaysleep 10", "osascript -e 'set volume alert volume 0'"]

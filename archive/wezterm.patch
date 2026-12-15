@@ -1,0 +1,175 @@
+# Archived: 2026-12-08
+# Restore: git apply --3way archive/wezterm.patch
+
+diff --git a/.gitignore b/.gitignore
+index 6d8584ce4d600404e33d3fd078090393fb5efa45..181129f098d923fe25d28aef1b82742af61b4b95 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,5 +1,7 @@
+ # MAC
+ .DS_Store
++# fonts
++*.ttf
+ # env
+ .env
+ # karabiner
+diff --git a/configs/mise/config.toml b/configs/mise/config.toml
+index 5b73edb0fdb76034e960d94e0aa4ed887448deba..2f313d5dbdc627891c4553c6f2dd594dc3088918 100644
+--- a/configs/mise/config.toml
++++ b/configs/mise/config.toml
+@@ -86,6 +86,7 @@ bin = "zsh-autosuggestions.zsh"
+ [dotfiles]
+ "~/.config/mise" = { source = ".", mode = "symlink" }
+ "~/.config/nvim" = { source = "../nvim", mode = "symlink" }
++"~/.config/wezterm" = { source = "../wezterm", mode = "symlink" }
+ "~/.config/starship" = { source = "../starship", mode = "symlink" }
+ "~/.clang-format" = { source = "../clang-format/.clang-format", mode = "symlink" }
+ "~/.editorconfig" = { source = "../editorconfig/.editorconfig", mode = "symlink" }
+diff --git a/configs/wezterm/fonts/.gitkeep b/configs/wezterm/fonts/.gitkeep
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/configs/wezterm/wezterm.lua b/configs/wezterm/wezterm.lua
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd37a37c26604d4fadbd8554b1bbbdd59155797e
+--- /dev/null
++++ b/configs/wezterm/wezterm.lua
+@@ -0,0 +1,139 @@
++local wezterm = require("wezterm")
++local config = wezterm.config_builder()
++config.automatically_reload_config = true
++config.font_size = 14
++config.font_dirs = {
++    wezterm.config_dir .. "/fonts",
++}
++config.font = wezterm.font_with_fallback({
++    { family = "Moralerspace Neon" },
++})
++config.color_scheme = "Afterglow"
++config.hide_tab_bar_if_only_one_tab = true
++config.audible_bell = "Disabled"
++config.notification_handling = "NeverShow"
++config.use_ime = true
++local defualtDomain = "local"
++if wezterm.target_triple:find("windows", 1, true) then
++    defualtDomain = "WSL:Ubuntu-26.04"
++end
++config.default_domain = defualtDomain
++config.window_decorations = "RESIZE"
++config.cursor_blink_rate = 0
++config.default_cursor_style = "SteadyBlock"
++config.window_padding = {
++    left = 10,
++    right = 10,
++    top = 0,
++    bottom = 10,
++}
++local action = wezterm.action
++config.keys = {
++    {
++        key = "%",
++        mods = "SHIFT|CTRL",
++        action = wezterm.action({ SplitHorizontal = { domain = "CurrentPaneDomain" } }),
++    },
++    {
++        key = '"',
++        mods = "SHIFT|CTRL",
++        action = wezterm.action({ SplitVertical = { domain = "CurrentPaneDomain" } }),
++    },
++    {
++        key = "H",
++        mods = "SHIFT|CTRL",
++        action = wezterm.action({ ActivatePaneDirection = "Left" }),
++    },
++    {
++        key = "L",
++        mods = "SHIFT|CTRL",
++        action = wezterm.action({ ActivatePaneDirection = "Right" }),
++    },
++    {
++        key = "K",
++        mods = "SHIFT|CTRL",
++        action = wezterm.action({ ActivatePaneDirection = "Up" }),
++    },
++    {
++        key = "J",
++        mods = "SHIFT|CTRL",
++        action = wezterm.action({ ActivatePaneDirection = "Down" }),
++    },
++}
++config.mouse_bindings = {
++    {
++        event = { Down = { streak = 1, button = "Right" } },
++        mods = "NONE",
++        action = wezterm.action_callback(function(window, pane)
++            local has_selection = window:get_selection_text_for_pane(pane) ~= ""
++            if has_selection then
++                window:perform_action(wezterm.action.CopyTo("ClipboardAndPrimarySelection"), pane)
++                window:perform_action(wezterm.action.ClearSelection, pane)
++            else
++                window:perform_action(wezterm.action({ PasteFrom = "Clipboard" }), pane)
++            end
++        end),
++    },
++    {
++        event = { Down = { streak = 1, button = { WheelUp = 1 } } },
++        mods = "NONE",
++        action = action.ScrollByLine(-3),
++    },
++    {
++        event = { Down = { streak = 1, button = { WheelDown = 1 } } },
++        mods = "NONE",
++        action = action.ScrollByLine(3),
++    },
++}
++
++local bar = wezterm.plugin.require("https://github.com/adriankarlen/bar.wezterm")
++bar.apply_to_config(config, {
++    position = "top",
++    max_width = 40,
++    padding = {
++        top = 0,
++        left = 1,
++        right = 1,
++        tabs = {
++            left = 0,
++            right = 2,
++        },
++    },
++    separator = {
++        space = 1,
++        left_icon = wezterm.nerdfonts.fa_long_arrow_right,
++        right_icon = wezterm.nerdfonts.fa_long_arrow_left,
++        field_icon = wezterm.nerdfonts.indent_line,
++    },
++    modules = {
++        tabs = {
++            active_tab_fg = 4,
++            inactive_tab_fg = 6,
++            new_tab_fg = 2,
++        },
++        workspace = {
++            enabled = false,
++        },
++        leader = {
++            enabled = true,
++            icon = wezterm.nerdfonts.oct_rocket,
++            color = 2,
++        },
++        pane = {
++            enabled = false,
++        },
++        username = {
++            enabled = false,
++        },
++        hostname = {
++            enabled = false,
++        },
++        clock = {
++            enabled = false,
++        },
++        cwd = {
++            enabled = false,
++        },
++    },
++})
++return config

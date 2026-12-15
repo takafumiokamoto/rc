@@ -1,0 +1,7 @@
+# MAC
+.DS_Store
+# env
+.env
+# karabiner
+dotfiles/karabiner/automatic_backups/
+nvim.log

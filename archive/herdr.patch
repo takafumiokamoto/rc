@@ -1,0 +1,53 @@
+# Archived: 2026-12-05
+# Restore: git apply --3way archive/herdr.patch
+
+diff --git a/configs/herdr/config.toml b/configs/herdr/config.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..97112346c62dcc7d61989739f78ec770aca5b960
+--- /dev/null
++++ b/configs/herdr/config.toml
+@@ -0,0 +1,24 @@
++onboarding = false
++
++[theme]
++name = "vesper"
++auto_switch = false
++
++[keys]
++prefix = "ctrl+b"
++split_vertical = "prefix+%"
++split_horizontal = 'prefix+"'
++previous_workspace = "prefix+("
++next_workspace = "prefix+)"
++switch_workspace = "prefix+ctrl+1..9"
++toggle_sidebar = "ctrl+alt+b"
++
++[ui]
++#window_title = "{hostname}: {workspace}"
++window_title = "{workspace}"
++
++[ui.sound]
++enabled = false
++
++[ui.toast]
++delivery = "herdr"
+diff --git a/configs/mise/config.toml b/configs/mise/config.toml
+index aae187fe2128c8407d39b1c1753f2b1345d1681d..8195f91bbb63241362be55c0ad35bae32fcb4510 100644
+--- a/configs/mise/config.toml
++++ b/configs/mise/config.toml
+@@ -76,6 +76,7 @@ starship = "latest"
+ gh = "latest"
+ aws-cli = { version = "latest", symlink_bins = "true", os = ["linux", "macos"] }
+ task = "latest"
++herdr = "latest"
+ 
+ # AI
+ codex = { version = "latest", minimum_release_age = "0d" }
+@@ -88,6 +89,7 @@ adr-tools = "latest"
+ "~/.config/wezterm" = { source = "../wezterm", mode = "symlink" }
+ "~/.config/neovide" = { source = "../neovide", mode = "symlink" }
+ "~/.config/starship" = { source = "../starship", mode = "symlink" }
++"~/.config/herdr/config.toml" = { source = "../herdr/config.toml", mode = "symlink" }
+ "~/.clang-format" = { source = "../clang-format/.clang-format", mode = "symlink" }
+ "~/.editorconfig" = { source = "../editorconfig/.editorconfig", mode = "symlink" }
+ "~/.config/git/ignore" = { source = "../git/ignore", mode = "symlink" }

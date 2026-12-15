@@ -1,0 +1,280 @@
+# Archived: 2026-12-08
+# Restore: git apply --3way archive/windows.patch
+
+diff --git a/.agents/skills/retire-config/SKILL.md b/.agents/skills/retire-config/SKILL.md
+index 49733a57403711581182b6968353280058dc0ba1..e513cf939c77d7495e1a3cf36f24bccc2154aec4 100644
+--- a/.agents/skills/retire-config/SKILL.md
++++ b/.agents/skills/retire-config/SKILL.md
+@@ -17,7 +17,7 @@ argument-hint: "<name>"
+ - **関連変更をすべて 1 つのパッチに含める**:
+   - `configs/<name>/` 配下の設定ファイル
+   - `configs/mise/config.toml`（`[tools]`, `[dotfiles]` 等）
+-  - `configs/mise/conf.d/*.toml`、`os/macos/Brewfile`、シェル設定など、そのツールに紐づく記述
++  - `configs/mise/conf.d/*.toml`、`os/macos/Brewfile`、`os/windows/*.winget`、シェル設定など、そのツールに紐づく記述
+ - **ヘッダ形式**: 先頭に日付と復元コマンドを記載し、空行を 1 行入れる。
+ 
+ ```text
+diff --git a/.editorconfig b/.editorconfig
+new file mode 100644
+index 0000000000000000000000000000000000000000..e725bff41ac30a7b3995f31cd3c8df4105adcba0
+--- /dev/null
++++ b/.editorconfig
+@@ -0,0 +1,5 @@
++# Override ~/.editorconfig's utf-8-bom for PowerShell files:
++# install.ps1 is fetched via `irm | iex` and must stay ASCII-only without a BOM.
++[install.ps1]
++charset = utf-8
++end_of_line = crlf
+diff --git a/.gitattributes b/.gitattributes
+index 4448e0cdc67e33f05f049f762a86cf2f8b5ea5be..da1eb3d0630bf6cb7e8de16cf51c7bbd243f8703 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -1,4 +1,5 @@
+ * text=auto eol=lf
++*.ps1 text eol=crlf
+ 
+ configs/mise/mise.lock linguist-generated
+ configs/mise/locks/** linguist-generated
+diff --git a/AGENTS.md b/AGENTS.md
+index 20115164c7b96b33e0020a3cd354f66e6aafd6f0..6f4bcfad91b89c0da9c7d58b205c794cdd1a3e19 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -2,5 +2,5 @@
+ 
+ - ツールの設定ファイルは `configs/<ツール名>/` に置き、配置先は `configs/mise/config.toml` の `[dotfiles]` で指定する。
+ - mise で適用できる OS 固有の設定は `configs/mise/` で管理する。たとえば macOS の Dock 設定は `configs/mise/conf.d/macos.toml` に置く。
+-- GUI アプリのインストールと、mise で適用できない OS 固有の設定は `os/` で管理する。macOS は `os/macos/` に置く。
++- GUI アプリのインストールと、mise で適用できない OS 固有の設定は `os/` で管理する。macOS は `os/macos/`、Windows は `os/windows/` に置く。
+ - ツールの設定を引退させるときは [retire-config](.agents/skills/retire-config/SKILL.md) の手順に従う。
+diff --git a/README.md b/README.md
+index 3e6ab2f9606ec1e5fe3d502f62fc5588bf3fb11a..e511a00913c844ca84fb2ce5674ee1535b2f0eaa 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,13 @@
+ # dotfiles
+ 
++## Unix
++
+ ```sh
+ curl -fsSL https://raw.githubusercontent.com/takafumiokamoto/dotfiles/main/install.sh | bash
+ ```
++
++## Windows
++
++```powershell
++irm https://raw.githubusercontent.com/takafumiokamoto/dotfiles/main/install.ps1 | iex
++```
+diff --git a/configs/mise/config.toml b/configs/mise/config.toml
+index 5b73edb0fdb76034e960d94e0aa4ed887448deba..fd97ca818d51a45841c078ca999da3ce643a3596 100644
+--- a/configs/mise/config.toml
++++ b/configs/mise/config.toml
+@@ -68,7 +68,7 @@ fzf = "latest"
+ ripgrep = "latest"
+ starship = "latest"
+ gh = "latest"
+-aws-cli = { version = "latest", symlink_bins = "true" }
++aws-cli = { version = "latest", symlink_bins = "true", os = ["linux", "macos"] }
+ task = "latest"
+ 
+ # AI
+@@ -78,6 +78,7 @@ adr-tools = "latest"
+ 
+ [tools."http:zsh-autosuggestions"]
+ version = "latest"
++os = ["linux", "macos"]
+ url = "https://raw.githubusercontent.com/zsh-users/zsh-autosuggestions/v{{ version }}/zsh-autosuggestions.zsh"
+ version_list_url = "https://api.github.com/repos/zsh-users/zsh-autosuggestions/tags"
+ version_order = "semver"
+@@ -86,6 +87,7 @@ bin = "zsh-autosuggestions.zsh"
+ [dotfiles]
+ "~/.config/mise" = { source = ".", mode = "symlink" }
+ "~/.config/nvim" = { source = "../nvim", mode = "symlink" }
++"~/.config/neovide" = { source = "../neovide", mode = "symlink" }
+ "~/.config/starship" = { source = "../starship", mode = "symlink" }
+ "~/.clang-format" = { source = "../clang-format/.clang-format", mode = "symlink" }
+ "~/.editorconfig" = { source = "../editorconfig/.editorconfig", mode = "symlink" }
+@@ -105,13 +107,14 @@ bin = "zsh-autosuggestions.zsh"
+ "~/.config/aerospace" = { source = "../aerospace", mode = "symlink", variants = [{ os = "macos" }] }
+ "~/.config/kitty" = { source = "../kitty", mode = "symlink", variants = [{ os = "macos" }] }
+ "~/.config/rex" = { source = "../rex", mode = "symlink", variants = [{ os = "macos" }] }
+-"~/.config/neovide" = { source = "../neovide", mode = "symlink", variants = [{ os = "macos" }] }
+-
+-# zsh
+-"~/.zshenv" = { source = "../zsh/.zshenv", mode = "symlink" }
+-"~/.zshenv.local" = { content = "", create_if_missing = true }
+-"~/.zshrc.local" = { content = "", create_if_missing = true }
+-"~/.zprofile" = { source = "../zsh/.zprofile", mode = "symlink" }
+-"~/.zshrc" = { source = "../zsh/.zshrc", mode = "symlink" }
+-"~/.aliases.zsh" = { source = "../zsh/.aliases.zsh", mode = "symlink" }
+-"~/.hushlogin" = { source = "../zsh/.hushlogin", mode = "symlink" }
++
++# unix
++"~/.zshenv" = { source = "../zsh/.zshenv", mode = "symlink", variants = [{ os = "unix" }] }
++"~/.zshenv.local" = { content = "", create_if_missing = true, variants = [{ os = "unix" }] }
++"~/.zshrc.local" = { content = "", create_if_missing = true, variants = [{ os = "unix" }] }
++"~/.zprofile" = { source = "../zsh/.zprofile", mode = "symlink", variants = [{ os = "unix" }] }
++"~/.zshrc" = { source = "../zsh/.zshrc", mode = "symlink", variants = [{ os = "unix" }] }
++"~/.aliases.zsh" = { source = "../zsh/.aliases.zsh", mode = "symlink", variants = [
++  { os = "unix" },
++] }
++"~/.hushlogin" = { source = "../zsh/.hushlogin", mode = "symlink", variants = [{ os = "unix" }] }
+diff --git a/configs/nvim/lua/config/options.lua b/configs/nvim/lua/config/options.lua
+index 032422094c73598d62fd8d5ce33b7f49e5efc303..c139de065fc3ece10f689db956467e7985fe67bb 100644
+--- a/configs/nvim/lua/config/options.lua
++++ b/configs/nvim/lua/config/options.lua
+@@ -33,4 +33,4 @@ vim.opt.titlestring = "nvim"
+ vim.opt.laststatus = 0
+ vim.opt.splitbelow = true
+ 
+-vim.filetype.add({ extension = { tf = "terraform" } })
++vim.filetype.add({ extension = { tf = "terraform", winget = "yaml" } })
+diff --git a/configs/zsh/.aliases.zsh b/configs/zsh/.aliases.zsh
+index 5cc965de7ce0707746c5613abe32bcb8f3ad2a18..fee88bb1b8633ac21d27c4c7b770fdb70650dce6 100644
+--- a/configs/zsh/.aliases.zsh
++++ b/configs/zsh/.aliases.zsh
+@@ -2,8 +2,11 @@ alias ls='ls --color=auto'
+ alias ll='ls -la'
+ alias up='"${DOTFILES_DIR:-$HOME/dotfiles}/up.sh"'
+ 
+-# Neovide
++# Neovide: `v` starts it on every OS
+ if [[ "$OSTYPE" == darwin* ]]; then
+     alias neovide='/Applications/Neovide.app/Contents/MacOS/neovide --fork'
+     alias v='neovide'
++elif [[ -n "${WSL_DISTRO_NAME:-}" ]]; then
++    alias neovide="'/mnt/c/Program Files/Neovide/Neovide.exe' --wsl"
++    alias v='neovide'
+ fi
+diff --git a/install.ps1 b/install.ps1
+new file mode 100644
+index 0000000000000000000000000000000000000000..a7dbd0dc6b7d63a8e869320e8a68fa6055e276aa
+--- /dev/null
++++ b/install.ps1
+@@ -0,0 +1,59 @@
++# Keep this file ASCII-only and without a BOM: `irm | iex` fetches it as a string and passes it to iex.
++# Do not use `exit`: under iex it would close the caller's PowerShell window. Use `throw` instead.
++& {
++    $ErrorActionPreference = 'Stop'
++
++    $Repo = 'https://github.com/takafumiokamoto/dotfiles.git'
++    $ProjectRoot = if ($env:DOTFILES_DIR) { $env:DOTFILES_DIR } else { Join-Path $HOME 'dotfiles' }
++    $MiseConfig = Join-Path $ProjectRoot 'configs\mise\config.toml'
++
++    if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) {
++        winget install --id Git.Git --exact --source winget --accept-package-agreements --accept-source-agreements
++
++        $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
++            [Environment]::GetEnvironmentVariable('Path', 'User')
++
++        if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) {
++            throw 'git is still not available after "winget install Git.Git".'
++        }
++    }
++
++    if (-not (Test-Path (Join-Path $ProjectRoot '.git'))) {
++        git clone $Repo $ProjectRoot
++        if ($LASTEXITCODE -ne 0) {
++            throw "git clone failed (exit code $LASTEXITCODE)."
++        }
++    }
++
++    Set-Location $ProjectRoot
++
++    winget configure --enable
++
++    winget configure --file (Join-Path $ProjectRoot 'os\windows\apps.winget') --accept-configuration-agreements
++    if ($LASTEXITCODE -ne 0) {
++        throw "winget configure failed for apps.winget (exit code $LASTEXITCODE)."
++    }
++
++    winget configure --file (Join-Path $ProjectRoot 'os\windows\registry.winget') --accept-configuration-agreements
++    if ($LASTEXITCODE -ne 0) {
++        throw "winget configure failed for registry.winget (exit code $LASTEXITCODE)."
++    }
++
++    $LocalMise = Join-Path $HOME '.local\bin\mise.exe'
++    if (Get-Command mise -CommandType Application -ErrorAction SilentlyContinue) {
++        $MiseBin = (Get-Command mise -CommandType Application)[0].Path
++    } elseif (Test-Path $LocalMise) {
++        # mise is installed but not on PATH.
++        $MiseBin = $LocalMise
++    } else {
++        Invoke-RestMethod https://mise.run/powershell | Invoke-Expression
++        $MiseBin = $LocalMise
++    }
++
++    $env:MISE_GLOBAL_CONFIG_FILE = $MiseConfig
++
++    & $MiseBin bootstrap --yes --force-dotfiles
++    if ($LASTEXITCODE -ne 0) {
++        throw "mise bootstrap failed (exit code $LASTEXITCODE)."
++    }
++}
+diff --git a/os/windows/apps.winget b/os/windows/apps.winget
+new file mode 100644
+index 0000000000000000000000000000000000000000..5addd10144e1856ac71b784ce422151ce911ebb3
+--- /dev/null
++++ b/os/windows/apps.winget
+@@ -0,0 +1,35 @@
++# yaml-language-server: $schema=https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
++$schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
++metadata:
++  winget:
++    processor: dscv3
++resources:
++  - name: WezTerm
++    type: Microsoft.WinGet/Package
++    properties:
++      id: wez.wezterm
++      source: winget
++      acceptAgreements: true
++    metadata:
++      winget:
++        securityContext: elevated
++
++  - name: Neovide
++    type: Microsoft.WinGet/Package
++    properties:
++      id: Neovide.Neovide
++      source: winget
++      acceptAgreements: true
++    metadata:
++      winget:
++        securityContext: elevated
++
++  - name: Zen Browser
++    type: Microsoft.WinGet/Package
++    properties:
++      id: Zen-Team.Zen-Browser
++      source: winget
++      acceptAgreements: true
++    metadata:
++      winget:
++        securityContext: elevated
+diff --git a/os/windows/registry.winget b/os/windows/registry.winget
+new file mode 100644
+index 0000000000000000000000000000000000000000..65bc65c9a3bd54abcc36468302426485c87a157a
+--- /dev/null
++++ b/os/windows/registry.winget
+@@ -0,0 +1,21 @@
++# yaml-language-server: $schema=https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
++$schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
++metadata:
++  winget:
++    processor: dscv3
++resources:
++  - name: Show file extensions
++    type: Microsoft.Windows/Registry
++    properties:
++      keyPath: HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced
++      valueName: HideFileExt
++      valueData:
++        DWord: 0
++
++  - name: Classic context menu
++    type: Microsoft.Windows/Registry
++    properties:
++      keyPath: 'HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'
++      valueName: ''
++      valueData:
++        String: ''

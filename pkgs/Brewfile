@@ -1,0 +1,17 @@
+cask "karabiner-elements"
+brew "docker"
+brew "docker-compose"
+brew "docker-buildx"
+brew "colima", start_service: true
+cask "font-guguru-sans-code"
+cask "font-symbols-only-nerd-font"
+brew "neovim"
+cask "neovide-app"
+cask "kitty"
+cask "rex-app"
+tap "FelixKratz/formulae"
+brew "FelixKratz/formulae/borders", trusted: true
+cask "nikitabobko/tap/aerospace", trusted: true
+cask "zen"
+cask "coteditor"
+cask "maccy"
