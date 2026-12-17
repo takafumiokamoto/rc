@@ -1,0 +1,36 @@
+{
+	"name": "Vimium C",
+	"@time": "2026/12/17, 20:49:54",
+	"time": 1797508194327,
+	"environment": {
+		"extension": "2.13.3",
+		"platform": "mac",
+		"firefox": 162
+	},
+	"exclusionRules": [
+		{
+			"passKeys": "",
+			"pattern": ":https://mail.google.com/"
+		},
+		{
+			"passKeys": "",
+			"pattern": ":https://www.google.com/"
+		},
+		{
+			"passKeys": "",
+			"pattern": ":https://www.e-typing.ne.jp/"
+		},
+		{
+			"passKeys": "",
+			"pattern": ":https://docs.google.com/"
+		}
+	],
+	"keyLayout": 2,
+	"keyMappings": [
+		"#!no-check",
+		"map <c-u> scrollPageUp",
+		"map <c-d> scrollPageDown",
+		""
+	],
+	"vimSync": true
+}
