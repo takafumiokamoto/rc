@@ -659,125 +659,129 @@ url = "https://github.com/npryce/adr-tools/archive/refs/tags/3.0.0.tar.gz"
 url_api = "https://api.github.com/repos/npryce/adr-tools/tarball/3.0.0"
 
 [[tools.aws-cli]]
-version = "2.43.7"
+version = "2.44.0"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-arm64"]
-checksum = "sha256:823285d1dfb9ed0f1df8a5ac28591a58d574fbf4680df53d74452e9a44937557"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.43.7.zip"
+checksum = "sha256:2fbfc895601ef6c136a4d21e36e866334103377251f773a3d3303b64e7024450"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.0.zip"
 
 [tools.aws-cli."platforms.linux-arm64-musl"]
-checksum = "sha256:823285d1dfb9ed0f1df8a5ac28591a58d574fbf4680df53d74452e9a44937557"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.43.7.zip"
+checksum = "sha256:2fbfc895601ef6c136a4d21e36e866334103377251f773a3d3303b64e7024450"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.0.zip"
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "sha256:392c068dbe744158b8d78b799d45ce2cab314718a59c52ca87f1a023351260c7"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.7.zip"
+checksum = "sha256:69a1b056e16e7900df1995097187c658e3ecc4230f69592933537e4e027baade"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.0.zip"
 
 [tools.aws-cli."platforms.linux-x64-musl"]
-checksum = "sha256:392c068dbe744158b8d78b799d45ce2cab314718a59c52ca87f1a023351260c7"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.7.zip"
+checksum = "sha256:69a1b056e16e7900df1995097187c658e3ecc4230f69592933537e4e027baade"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.0.zip"
 
 [tools.aws-cli."platforms.macos-arm64"]
-checksum = "blake3:544726d32c1d0f78556889ccc8aebbb6b9cc04e404a7609572b69ae88d6f2d4d"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.43.7.pkg"
+checksum = "blake3:4145ed33e89db1c7c4ba6b3ae86ba3d6c47794700f8e0017c2427b565dddbf32"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.0.pkg"
 
 [tools.aws-cli."platforms.macos-x64"]
-checksum = "sha256:1b127928d0ab5383fbeba6af3ce03adb67b43d8a8d068c4873efbe9c627a8958"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.43.7.pkg"
+checksum = "sha256:5044a0baa0a079b12519e75e5c3d52fdb90ca259a1c4d33777ae7889180c941c"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.0.pkg"
+
+[tools.aws-cli."platforms.windows-x64"]
+checksum = "sha256:6c4da3821a822b4835056143a3ee0eefc40c229261e3c95d4ba5435dd4b79133"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.0.msi"
 
 [[tools.claude]]
-version = "2.1.347"
+version = "2.1.349"
 backend = "aqua:anthropics/claude-code"
 specifiers = ["latest"]
 
 [tools.claude."platforms.linux-arm64"]
-checksum = "sha256:0a0f45935fb7b0795153ddf80af9793e950217634bd7ac59d4309967e49cd75b"
+checksum = "sha256:fb2ba31bbaa7e81792fd15a2d6f27aedbefbde34a10b91fd3103b7d5b06cbb50"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/880670348"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.349/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/890976673"
 
 [tools.claude."platforms.linux-arm64-musl"]
-checksum = "sha256:14a9e2bbf760bbfd8866a7fd6efe77cc5e97109bd47088bb67f97d67ddd786fd"
+checksum = "sha256:50e3ed72dabbe2a344e702568c36e60e1f53df12a87734b2f43527a4904c10cc"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/880669772"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.349/claude-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/890976028"
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:d80db2dba58bf15b0860b4f003581a3ad7e102e64932140b26be7711c91fd462"
+checksum = "sha256:4da045af767f131a0d785b0836bfbd0e11c3a83187416348230769f529a6c1f0"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/880671366"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.349/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/890977545"
 
 [tools.claude."platforms.linux-x64-musl"]
-checksum = "sha256:72ed9b570c3a4c03d74b98a475027f6fdf35f07e49ac7f716747ee7fb97a7412"
+checksum = "sha256:02a2e5596bd4ce179dba7622a71ce09575c7a50b1a70b9000e94435da17a3afd"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/880670833"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.349/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/890977121"
 
 [tools.claude."platforms.macos-arm64"]
-checksum = "sha256:1a4aa87e2f80de662363c4e05162f1603674abf5a8baa65667671839dacd8d3d"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/880668771"
+checksum = "sha256:dfeb896c98c0f57507eb0a2386ae369fce1fadcd9d73d69ccceb19667d5b0200"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.349/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/890975120"
 
 [tools.claude."platforms.macos-x64"]
-checksum = "sha256:095cdd45f15a314a4790625c00d1f509d9fad3304799d64a963e1c676639abaf"
+checksum = "sha256:1647fdcf8b57a983c981b0d6702a3f5525b2add9ff363b5489b07db4469065fe"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/880669274"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.349/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/890975641"
 
 [tools.claude."platforms.windows-x64"]
-checksum = "sha256:363839b5ad1f6e228e2fcdd7c57f05a2e8cf1ac493ab263ff9d2d8fdb11be1a6"
+checksum = "sha256:5de917110ecee11835bf9cf01d83b54d9581ee3c587c1e51e37456b6020651a1"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/880672672"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.349/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/890978677"
 
 [[tools.codex]]
-version = "0.177.4"
+version = "0.178.0"
 backend = "aqua:openai/codex"
 specifiers = ["latest"]
 
 [tools.codex."platforms.linux-arm64"]
-checksum = "sha256:708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94"
+checksum = "sha256:bff839b7a3e92e73b3258f3edf5c518ce2c14d25541430f1e74f8bbb2fcaeb5c"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871938368"
+url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/887391334"
 
 [tools.codex."platforms.linux-arm64-musl"]
-checksum = "sha256:708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94"
+checksum = "sha256:bff839b7a3e92e73b3258f3edf5c518ce2c14d25541430f1e74f8bbb2fcaeb5c"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871938368"
+url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/887391334"
 
 [tools.codex."platforms.linux-x64"]
-checksum = "sha256:5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
+checksum = "sha256:493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871942982"
+url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/887396945"
 
 [tools.codex."platforms.linux-x64-musl"]
-checksum = "sha256:5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
+checksum = "sha256:493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871942982"
+url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/887396945"
 
 [tools.codex."platforms.macos-arm64"]
-checksum = "sha256:3bde8796924a26ba7a424aca76c739634bad495517d605b712dbf0a1c565c32c"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871936030"
+checksum = "sha256:a039520624ee9051173c11d88c46a3623d8820e17315176586573b2d3b651f8a"
+url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/887388178"
 
 [tools.codex."platforms.macos-x64"]
-checksum = "sha256:2e2ab7331ff23b58c2cb3a16d9e8b63ffdafe67f206b81b8f82702b06551f18b"
+checksum = "sha256:6350e06b4d66e6a93bd88eb47db88a8f2081a325a67d3a76763513c8431d1870"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871940170"
+url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/887393603"
 
 [tools.codex."platforms.windows-x64"]
-checksum = "sha256:16e5d6075f1df947e1df994eef322f18b5fadba095ea61ad60b70d4553c8526a"
+checksum = "sha256:b46485bda8f31d2368e59f6afab21dacc0497b2324c72c64ed36e3cbc017ba64"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871941319"
+url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/887395455"
 
 [[tools."conda:clang-tools"]]
 version = "23.1.5"
@@ -1086,50 +1090,50 @@ url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64
 url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719974267"
 
 [[tools.fzf]]
-version = "0.75.0"
+version = "0.76.0"
 backend = "aqua:junegunn/fzf"
 specifiers = ["latest"]
 
 [tools.fzf."platforms.linux-arm64"]
-checksum = "sha256:bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59"
+checksum = "sha256:1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590838"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720977"
 
 [tools.fzf."platforms.linux-arm64-musl"]
-checksum = "sha256:bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59"
+checksum = "sha256:1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590838"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720977"
 
 [tools.fzf."platforms.linux-x64"]
-checksum = "sha256:0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590794"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
 
 [tools.fzf."platforms.linux-x64-musl"]
-checksum = "sha256:0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+checksum = "sha256:7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590794"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
 
 [tools.fzf."platforms.macos-arm64"]
-checksum = "sha256:1e76698eb481436e42119bea6aa6e2bd9552ff090789d769c286e3c3a4e0ded6"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590797"
+checksum = "sha256:f081dc20c9f255b9ad1d4258f4b0cbb62a394783047202c0782f9c1497de1b0a"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721172"
 
 [tools.fzf."platforms.macos-x64"]
-checksum = "sha256:8fa67fa874468b8e73ecad2df82cc110026f45d10605128aaac6b191262d2844"
+checksum = "sha256:bd9bda839b8c317845f3e1175cf061ec5c2ddf20a29211b3785a866538814bba"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590841"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721065"
 
 [tools.fzf."platforms.windows-x64"]
-checksum = "sha256:e3fb809d48094bea7f9f4df03b2fea33ae6e28a6cd32fdad9970cd79e1103901"
+checksum = "sha256:5d6a8aa923a912ca29e06e954387f7fae12db33e65d8b3600e370c2657763c42"
 checksum_source = "mise-versions"
-url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-windows_amd64.zip"
-url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590885"
+url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-windows_amd64.zip"
+url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879720970"
 
 [[tools.gh]]
 version = "2.107.0"
@@ -1557,56 +1561,56 @@ backend = "npm:yaml-language-server"
 specifiers = ["latest"]
 
 [[tools.oxfmt]]
-version = "0.82.0"
-aube = { path = "locks/oxfmt/0.82.0", digest = "sha256:e6bc909c647bae25cc737d11c27fdde46a28f36a1d1cfa1739a65a851677efcf" }
+version = "0.83.0"
+aube = { path = "locks/oxfmt/0.83.0", digest = "sha256:1bc46e1d5ff8038ba265c18c8160d12397168d4f7ea6411f0ee5db32b7c1d3b9" }
 backend = "npm:oxfmt"
 specifiers = ["latest"]
 
 [[tools.oxlint]]
-version = "1.97.0"
+version = "1.98.0"
 backend = "aqua:oxc-project/oxc/oxlint"
 specifiers = ["latest"]
 
 [tools.oxlint."platforms.linux-arm64"]
-checksum = "sha256:53c4403774bf89b65b9cfd28de9a8566ebd62a3ed0fba13bcc62696adc50a6fc"
+checksum = "sha256:4698e95af76f890d10b1f0df689eec041071329cfc71520e9d4fb358ff9f88fc"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076837"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562542"
 
 [tools.oxlint."platforms.linux-arm64-musl"]
-checksum = "sha256:c505aa4985cd45075ffce30e4f1c5bb92d494d765ae8f4bda9fac018404cac10"
+checksum = "sha256:a7244cd7780cf00454a1c5e6760f3b11cf9f0b007e06398ff24402f1ba456dba"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076836"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562547"
 
 [tools.oxlint."platforms.linux-x64"]
-checksum = "sha256:4bec99880b5826776df4e1bf46f51c80258bd4807281e4bd6a0dba4212dbcef2"
+checksum = "sha256:d2164b6549c2caf308ea755ca5aeab486fe7a0132e1bdc7f29d5f9423d1c559f"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845077002"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562714"
 
 [tools.oxlint."platforms.linux-x64-musl"]
-checksum = "sha256:79c689d7a3c702cbf24c83c8e8d4a9e6e1f5354250e2dcbb50aa8a778a6ad704"
+checksum = "sha256:72eb71df0560331f1277b1158beabe2dc3b807001acd4d33d7f4c1c5bdea4c05"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845077006"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562773"
 
 [tools.oxlint."platforms.macos-arm64"]
-checksum = "sha256:4db3dcb0bf7e0b615a693187382798768b30978192ab94660efba1eec1e19035"
-url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076839"
+checksum = "sha256:4502b0981bdcb2baf3742da4a360dd27698e203b71efc40356967bbb5e9297e4"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562565"
 
 [tools.oxlint."platforms.macos-x64"]
-checksum = "sha256:ab521295666909850486bb288c61016cf783151c101de8f38ec3c9ed9f2b45db"
+checksum = "sha256:43033b146465082790cefc6cd865242f4409e1b3bcd73fb72223fea3e91a7d4e"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076968"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562701"
 
 [tools.oxlint."platforms.windows-x64"]
-checksum = "sha256:0097705e1e54856565b37f09a36af6b67166f07db9dbcc607a3a440768961268"
+checksum = "sha256:2b12e721566d7d92d8a89482f85fec7efb246b147a12274f46bed8079b67becf"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076994"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.98.0/oxlint-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/879562708"
 
 [[tools.pinact]]
 version = "5.0.2"
@@ -1800,50 +1804,50 @@ backend = "core:rust"
 specifiers = ["latest"]
 
 [[tools.rust-analyzer]]
-version = "2026-12-07"
+version = "2026-12-14"
 backend = "aqua:rust-lang/rust-analyzer"
 specifiers = ["latest"]
 
 [tools.rust-analyzer."platforms.linux-arm64"]
-checksum = "sha256:11f90183ce911c8f9485dd9edfefe56e8cba51fd5e92fef58b06f7c0ddaac174"
+checksum = "sha256:f09f3e77c07f928b9dc8d56589fb33104f8fe0a4c2a7ea8cf3984d33f3f34058"
 checksum_source = "mise-versions"
-url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-07/rust-analyzer-aarch64-unknown-linux-gnu.gz"
-url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/844505850"
+url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-aarch64-unknown-linux-gnu.gz"
+url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/878782319"
 
 [tools.rust-analyzer."platforms.linux-arm64-musl"]
-checksum = "sha256:11f90183ce911c8f9485dd9edfefe56e8cba51fd5e92fef58b06f7c0ddaac174"
+checksum = "sha256:f09f3e77c07f928b9dc8d56589fb33104f8fe0a4c2a7ea8cf3984d33f3f34058"
 checksum_source = "mise-versions"
-url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-07/rust-analyzer-aarch64-unknown-linux-gnu.gz"
-url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/844505850"
+url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-aarch64-unknown-linux-gnu.gz"
+url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/878782319"
 
 [tools.rust-analyzer."platforms.linux-x64"]
-checksum = "sha256:d31e5f520870877b137d24ea24bc6764d4bc901758b95d84bbd2c5292da8bb9f"
+checksum = "sha256:44c2436c03cc11c5d937bcb6724f7af28ee82912bc8dfd40d93d552b4f683584"
 checksum_source = "mise-versions"
-url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-07/rust-analyzer-x86_64-unknown-linux-gnu.gz"
-url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/844506987"
+url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-x86_64-unknown-linux-gnu.gz"
+url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/878784833"
 
 [tools.rust-analyzer."platforms.linux-x64-musl"]
-checksum = "sha256:d31e5f520870877b137d24ea24bc6764d4bc901758b95d84bbd2c5292da8bb9f"
+checksum = "sha256:44c2436c03cc11c5d937bcb6724f7af28ee82912bc8dfd40d93d552b4f683584"
 checksum_source = "mise-versions"
-url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-07/rust-analyzer-x86_64-unknown-linux-gnu.gz"
-url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/844506987"
+url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-x86_64-unknown-linux-gnu.gz"
+url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/878784833"
 
 [tools.rust-analyzer."platforms.macos-arm64"]
-checksum = "sha256:47d30cff7d3437433e55f182fa60f44a5a71ae7133c177617140a59202adf2ae"
-url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-07/rust-analyzer-aarch64-apple-darwin.gz"
-url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/844505641"
+checksum = "sha256:ee92f8dc78d46b0e8929d18da8184f40f6e839c009a7bc1b64a3d4ad00ee9e4f"
+url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-aarch64-apple-darwin.gz"
+url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/878782076"
 
 [tools.rust-analyzer."platforms.macos-x64"]
-checksum = "sha256:18a5a622ff6f14b01660d82636b5ea8fd65347099c0dddd10cf6876589c043da"
+checksum = "sha256:558f50537c3852ca9f911c08fbc9252def05aedfa45f9c0ad641e93b4eab04db"
 checksum_source = "mise-versions"
-url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-07/rust-analyzer-x86_64-apple-darwin.gz"
-url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/844506809"
+url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-x86_64-apple-darwin.gz"
+url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/878784559"
 
 [tools.rust-analyzer."platforms.windows-x64"]
-checksum = "sha256:d64c934956b50792f121edc8286c1995c8d54ab127de6c061b6e5ded99a18fe5"
+checksum = "sha256:257bd90f70144fd737bd05bce8a465e4935b1dbf9765bfbc451147de65f6e7e5"
 checksum_source = "mise-versions"
-url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-07/rust-analyzer-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/844506896"
+url = "https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-14/rust-analyzer-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rust-lang/rust-analyzer/releases/assets/878784683"
 
 [[tools.shfmt]]
 version = "3.15.0"
