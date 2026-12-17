@@ -3,7 +3,8 @@ title-hidden = true
 
 [font]
 normal = [
-  { family = "Guguru Sans Code", style = "Italic" },
+  #{ family = "Guguru Sans Code", style = "Italic" },
+  { family = "Guguru Sans Code" },
   "Symbols Nerd Font Mono",
 ]
 size = 16
