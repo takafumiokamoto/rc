@@ -6,6 +6,7 @@ brew "colima", start_service: true
 cask "font-guguru-sans-code"
 cask "font-symbols-only-nerd-font"
 brew "neovim"
+brew "xcode-build-server"
 cask "neovide-app"
 cask "kitty"
 cask "rex-app"
