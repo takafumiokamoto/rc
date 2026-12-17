@@ -53,6 +53,14 @@ popupPosition = "center"
 searchMode = "fuzzy"
 showInStatusBar = false
 
+[bootstrap.settings.macos.defaults."com.sw33tlie.macshot.macshot"]
+hideMenuBarIcon = true
+# ホットキーの無効化 (番号は macshot の HotkeySlot)
+hotkeyDisabled_1 = false # ⌘⇧X: Capture Area (Karabiner の Hyper + R が使う)
+hotkeyDisabled_2 = true # ⌘⇧F: Capture Screen
+hotkeyDisabled_3 = true # ⌘⇧R: Record Area
+hotkeyDisabled_7 = true # ⌘⇧S: Quick Capture
+
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
 AppleInterfaceStyle = "Dark"
 "com.apple.sound.beep.volume" = 0.0
@@ -69,7 +77,7 @@ host = "current"
 value = 0
 
 [bootstrap.settings.macos.login_items]
-apps = ["/Applications/Maccy.app"]
+apps = ["/Applications/Maccy.app", "/Applications/macshot.app"]
 
 [tasks.bootstrap]
 run = ["sudo pmset -c sleep 0 displaysleep 10", "osascript -e 'set volume alert volume 0'"]

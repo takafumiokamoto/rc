@@ -116,7 +116,7 @@
                         ]
                     },
                     {
-                        "description": "Hyper + R → 選択範囲のスクリーンショットをクリップボードにコピー",
+                        "description": "Hyper + R → macshot で範囲キャプチャ (⌘⇧X)",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -128,8 +128,8 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "4",
-                                        "modifiers": ["left_control", "left_shift", "left_command"],
+                                        "key_code": "x",
+                                        "modifiers": ["left_command", "left_shift"],
                                         "repeat": false
                                     }
                                 ]
