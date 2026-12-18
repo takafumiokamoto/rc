@@ -1,6 +1,6 @@
 [settings]
 experimental = true
-lockfile = true
+lockfile = false
 minimum_release_age_excludes = ["core:*", "codex", "claude", "http:zsh-autosuggestions"]
 
 [bootstrap.packages]
